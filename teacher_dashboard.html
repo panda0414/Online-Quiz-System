@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <div class="dashboard-card">
+      <div class="welcome-msg">
+        Welcome, <span id="s-name-welcome"></span>!
+      </div>
+
+      <div class="dash">
+        <div class="left-panel">
+          <div class="profile">
+            <div class="avatar-container">
+              <img src="default-avatar.png" alt="Avatar" id="s-avatar" class="avatar">
+              <label for="avatar-input" class="camera-icon">&#128247;</label>
+              <input type="file" id="avatar-input" accept="image/*" style="display:none">
+            </div>
+            <div class="profile-info">
+              <div id="s-name" style="font-weight:700"></div>
+              <div id="s-email" class="note"></div>
+            </div>
+          </div>
+
+          <div class="mt"><h4>Created Quizzes</h4></div>
+          <div id="created-list" class="quiz-list"></div>
+
+          <div class="mt">
+            <button id="btn-logout-left" class="btn ghost small">Logout</button>
+          </div>
+        </div>
+
+        <div class="right-panel">
+          <h3>Create Quiz</h3>
+
+          <div class="quiz-info-container">
+            <input type="text" id="quiz-title" placeholder="Quiz Title" class="input-field">
+            <input type="text" id="quiz-subject" placeholder="Subject" class="input-field">
+            <input type="text" id="quiz-password" placeholder="Password" class="input-field">
+            
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <input type="number" id="quiz-hours" placeholder="Hrs" min="0" style="width:50px;">
+              <input type="number" id="quiz-minutes" placeholder="Min" min="0" max="59" style="width:50px;">
+              <input type="number" id="quiz-seconds" placeholder="Sec" min="0" max="59" style="width:50px;">
+              <select id="quiz-type">
+                <option value="multiple-choice">Multiple Choice</option>
+                <option value="identification">Identification</option>
+                <option value="true-false">True/False</option>
+              </select>
+            </div>
+
+           <div class="mt" id="question-section">
+    <h4>Add Questions</h4>
+    <div id="question-list"></div>
+    <button id="add-question-btn" class="btn small mt">Add Question</button>
+</div>
+
+          <button id="save-quiz-btn" class="btn mt">Create Quiz</button> </div>
+      </div>
+
+      <div id="modal-backdrop" class="modal-backdrop">
+        <div id="create-quiz-modal" class="modal small" style="display:none">
+          <h4>Fill Quiz Details</h4>
+          <div class="form-row">
+            <input id="modal-subject" type="text" placeholder="Subject Name">
+            <input id="modal-file" type="text" placeholder="File Name (optional)">
+            <input id="modal-password" type="text" placeholder="Password (optional)">
+          </div>
+          <div class="row">
+            <button id="create-quiz-confirm" class="btn small">Create</button>
+            <button class="btn ghost small close-modal" onclick="document.getElementById('modal-backdrop').style.display='none'">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <script src="auth.js"></script>
+  <script src="teacher.js"></script>
+</body>
+</html>

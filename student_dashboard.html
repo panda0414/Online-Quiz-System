@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+   <div class="header">
+  <div></div>
+  <!-- Logout button removed from top -->
+</div>
+
+    <div class="dashboard-card">
+      <!-- Welcome message -->
+      <div class="welcome-msg">
+        Welcome, <span id="s-name-welcome"></span>!
+      </div>
+
+      <div class="dash">
+        <div class="left-panel">
+          <div class="profile">
+           <div class="avatar-container">
+  <img src="default-avatar.png" alt="Avatar" id="s-avatar" class="avatar">
+  <label for="avatar-input" class="camera-icon">&#128247;</label>
+  <input type="file" id="avatar-input" accept="image/*" style="display:none">
+</div>
+
+            <div>
+              <div id="s-name" style="font-weight:700"></div>
+              <div id="s-email" class="note"></div>
+              <div id="s-id" class="note"></div>
+            </div>
+          </div>
+
+          <div class="mt"><h4>Attempted Quizzes</h4></div>
+          <div id="attempted-list" class="quiz-list"></div>
+
+          <div class="mt">
+            <button id="btn-logout-left" class="btn ghost small">Logout</button>
+          </div>
+        </div>
+
+       <div class="right-panel">
+ <h3>Active Quizzes</h3>
+ <div id="active-list" class="quiz-list"></div>
+ <div id="quiz-container" class="mt" style="border-top: 1px solid #ccc; padding-top: 20px;">
+ </div>
+ </div>
+
+  <!-- modals -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div id="pass-modal" class="modal small" style="display:none">
+      <h4>Enter quiz password</h4>
+      <div class="form-row">
+        <input id="quiz-password-input" type="password" placeholder="Password (if any)">
+      </div>
+      <div class="row">
+        <button id="pass-confirm" class="btn small">Confirm</button>
+        <button class="btn ghost small close-modal" onclick="document.getElementById('modal-backdrop').style.display='none'">Cancel</button>
+      </div>
+    </div>
+
+    <div id="quiz-modal" class="modal" style="display:none">
+      <h3>Quiz</h3>
+      <div id="quiz-body"></div>
+      <div style="margin-top:12px" class="row">
+        <button id="submit-quiz-btn" class="btn">Submit</button>
+        <button class="btn ghost close-modal" onclick="document.getElementById('modal-backdrop').style.display='none'">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="student.js"></script>
+</body>
+</html>

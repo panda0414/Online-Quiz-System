@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-container">
+  <h2 class="form-title">Register</h2>
+
+  <form onsubmit="return false">
+    <table class="form-table">
+
+      <tr>
+        <td><label>Role</label></td>
+        <td>
+          <select id="role" onchange="toggleStudentID()">
+            <option value="" disabled selected>Select Role</option>
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+          </select>
+        </td>
+      </tr>
+
+      <!-- STUDENT ID -->
+      <tr id="student-id-row" style="display:none;">
+        <td><label>Student ID</label></td>
+        <td><input type="text" id="studentId"></td>
+      </tr>
+
+      <tr>
+        <td><label>Full Name</label></td>
+        <td><input type="text" id="fullName"></td>
+      </tr>
+
+      <tr>
+        <td><label>Email</label></td>
+        <td><input type="email" id="email"></td>
+      </tr>
+
+      <tr>
+        <td><label>Username</label></td>
+        <td><input type="text" id="username"></td>
+      </tr>
+
+      <tr>
+        <td><label>Password</label></td>
+        <td><input type="password" id="password"></td>
+      </tr>
+
+      <tr>
+        <td colspan="2" style="text-align:center;">
+          <button class="btn" id="register-btn">Register</button>
+        </td>
+      </tr>
+
+    </table>
+  </form>
+
+  <div class="form-footer">
+    Already have an account? <a href="index.html">Login here</a>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+
+<script>
+function toggleStudentID() {
+  let role = document.getElementById("role").value;
+  let row = document.getElementById("student-id-row");
+  let title = document.querySelector(".form-title");
+
+  if (!role) {
+    title.textContent = "Register";
+    row.style.display = "none";
+  } 
+  else if (role === "teacher") {
+    title.textContent = "Teacher Register";
+    row.style.display = "none";
+  } 
+  else {
+    title.textContent = "Student Register";
+    row.style.display = "table-row";
+  }
+}
+
+document.getElementById("register-btn").addEventListener("click", () => {
+  const role = document.getElementById("role").value;
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const studentId = role === "student" ? document.getElementById("studentId").value.trim() : null;
+
+  if (!role) return alert("Please select a role first.");
+
+  try {
+    registerUser({ role, fullName, email, username, studentId, password });
+    alert("Registration successful!");
+    window.location.href = "index.html";
+  } catch (e) {
+    alert(e.message);
+  }
+});
+</script>
+
+</body>
+</html>

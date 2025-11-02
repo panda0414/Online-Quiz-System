@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-container">
+  <h2 class="form-title">Login</h2> <!-- Default title -->
+
+  <form onsubmit="return false">
+    <table class="form-table">
+
+      <tr>
+        <td><label>Role</label></td>
+        <td>
+          <select id="role" onchange="toggleStudentID()">
+            <option value="" disabled selected>Select Role</option>
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+          </select>
+        </td>
+      </tr>
+
+      <!-- STUDENT ID FIELD -->
+      <tr id="student-id-row" style="display:none;">
+        <td><label>Student ID</label></td>
+        <td><input type="text" id="studentId"></td>
+      </tr>
+
+      <tr>
+        <td><label>Username</label></td>
+        <td><input type="text" id="username"></td>
+      </tr>
+
+      <tr>
+        <td><label>Password</label></td>
+        <td><input type="password" id="password"></td>
+      </tr>
+
+      <tr>
+        <td colspan="2" style="text-align:center;">
+          <button class="btn" id="login-btn">Login</button>
+        </td>
+      </tr>
+
+    </table>
+  </form>
+
+  <div class="form-footer">
+    Don't have an account? <a href="register.html">Register here</a>
+  </div>
+</div>
+
+<!-- AUTH -->
+<script src="auth.js"></script>
+
+<!-- LOGIN SCRIPT -->
+<script>
+function toggleStudentID() {
+  let role = document.getElementById("role").value;
+  let row = document.getElementById("student-id-row");
+  let title = document.querySelector(".form-title");
+
+  if (role === "") {
+    row.style.display = "none";
+    title.textContent = "Login";
+  } 
+  else if (role === "teacher") {
+    row.style.display = "none";
+    title.textContent = "Teacher Login";
+  } 
+  else if (role === "student") {
+    row.style.display = "table-row";
+    title.textContent = "Student Login";
+  }
+}
+
+document.getElementById("login-btn").addEventListener("click", () => {
+  const role = document.getElementById("role").value;
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const studentId = (role === "student") ? document.getElementById("studentId").value.trim() : null;
+
+  if(!role){
+    alert("Please select a role first.");
+    return;
+  }
+
+  try {
+    loginUser({ role, username, studentId, password });
+  } catch (e) {
+    alert(e.message);
+  }
+});
+</script>
+
+</body>
+</html>
